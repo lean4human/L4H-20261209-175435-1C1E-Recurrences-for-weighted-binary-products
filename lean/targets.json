@@ -24,6 +24,30 @@
           "value": "OEIS 中若干二进制乘积数列满足彼此密切相关的带符号递推式。一个允许任意整数权重的统一恒等式可以同时解释这四种递推式，并给出研究 A309019 和 Stern 数列所用的无符号情形。\n\n作者分离乘积的第一个因子，得到 $xF(x)=(1+\\alpha x+\\beta x^2+\\gamma x^4)F(x^2)$。比较 $x^{2r+1}$ 和 $x^{2r+2}$ 的系数即得奇偶指标递推式。结合常数项和一次项的系数，这些递推式唯一确定四个特殊情形的数列。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree zero is zero, degree one is one, and r=1 includes f(0) on the right. The product allows zero and negative weights.",
+        "correspondence": {
+          "conclusion": "The initial coefficients are f(0)=0 and f(1)=1. For r≥1, f(2r)=α f(r) and f(2r+1)=f(r+1)+β f(r)+γ f(r−1). The coefficient sequences at (1,1,1), (1,1,−1), (1,−1,−1) and (−1,−1,−1) equal A309019, A309020, A309021 and A309022 respectively.",
+          "correspondence": "The degree-t coefficient of the finite product through j<t equals that of the formal product in note.tex lines 260–281, since all omitted factors have constant coefficient one and nonconstant degrees greater than t. The signed integer weights, initial terms, and r≥1 range make the recurrence exact, including the r−1 index at r=1. The repair adds explicit pointwise-equivalent function equalities for all four named sequences, defined by the previously cited specialized recurrences independently of weightedCoeff. Their two base cases and the signs selected in c4.lean lines 14–38 agree with the source triples and the corroborating manuscript prefixes, so the first audit's missing-identifications issue is resolved.",
+          "definitions": "For integer weights α,β,γ, f(t) is the degree-t coefficient of F(x)=x ∏_{j≥0}(1+αx^(2^j)+βx^(2^(j+1))+γx^(2^(j+2))) in ℤ[[x]]. Only finitely many factors affect each degree. The cited OEIS FORMULA entries also specify the four named sequences by recursion from a(0)=0 and a(1)=1. For each r≥1, their even terms a(2r) are a(r) in A309019–A309021 and −a(r) in A309022. Their odd terms a(2r+1) are a(r+1)+a(r)+a(r−1) in A309019, a(r+1)+a(r)−a(r−1) in A309020, and a(r+1)−a(r)−a(r−1) in A309021 and A309022.",
+          "hypotheses": "No sign or nonzero restriction on the weights. The coefficients are defined by the product.",
+          "reviewer": "site-review-d9nf2DNEYAiEE6cnCwBx4_XMGWT6IS-OsEkAFDKLcxA",
+          "scope": "Original curated target direct-ca02da3a897d67a551c5c943 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "For any integers $\\alpha,\\beta,\\gamma$, define $f_{\\alpha,\\beta,\\gamma}(t)$ for integers $t\\ge0$ by the coefficients of the formal power series\n$F(x)=\\sum_{t\\ge0}f_{\\alpha,\\beta,\\gamma}(t)x^t=x\\prod_{j\\ge0}(1+\\alpha x^{2^j}+\\beta x^{2^{j+1}}+\\gamma x^{2^{j+2}})$\nover $\\mathbb Z$. Each coefficient depends on finitely many factors. Writing $f=f_{\\alpha,\\beta,\\gamma}$, one has $f(0)=0$, $f(1)=1$ and, for every integer $r\\ge1$, $f(2r)=\\alpha f(r)$ and $f(2r+1)=f(r+1)+\\beta f(r)+\\gamma f(r-1)$.\n\nMoreover, the coefficient sequences $f_{1,1,1}$, $f_{1,1,-1}$, $f_{1,-1,-1}$ and $f_{-1,-1,-1}$ agree at all indices $t\\ge0$ with A309019, A309020, A309021 and A309022, respectively. These OEIS sequences are independently specified by initial terms $a(0)=0,a(1)=1$ and the even and odd recurrences just displayed, using the respective triples of weights."
+        },
+        "dependencies": "Separate the j=0 factor to obtain xF(x)=(1+αx+βx²+γx⁴)F(x²) and compare coefficients. The unsigned recurrence specializes the binary partition method of Anders et al. The cited OEIS recursions determine their four sequences uniquely because all right-hand indices are smaller than the index being evaluated.",
+        "domains": "Weights α,β,γ are arbitrary integers. t≥0 and r≥1 are integer indices. Coefficients and terms of the four zero-indexed sequences lie in ℤ.",
+        "evidence": {
+          "audit_sha256": "effbda59751c6ac8e15cbb7080cb2aa0e43befef95556c14b687b59e289132a7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d321aef5527e966841f5320bf0efff2f60474e2c367436328d1eaef06f8b848e"
+        },
+        "nonvacuity": "The paper identifies the four choices (1,1,1),(1,1,−1),(1,−1,−1),(−1,−1,−1). In particular the unsigned product gives f(0)=0 and f(1)=1. All integer triples are allowed.",
+        "preparer": "site-publication-e1213f30d59e448c75844ddbc5a8f544d73ea397",
+        "reviewer": "site-review-d9nf2DNEYAiEE6cnCwBx4_XMGWT6IS-OsEkAFDKLcxA",
+        "source_sha256": "c6a1b11e4606f9394ecdd9f2296daf929541e6f9072e0d16e9ecc1dbf522b4b8",
+        "target_digest": "444cbf757653042a2262f860af412bc52509114de27c75aa44b93750ce4cb30e"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "e1213f30d59e448c75844ddbc5a8f544d73ea397",
         "sha256": "c6a1b11e4606f9394ecdd9f2296daf929541e6f9072e0d16e9ecc1dbf522b4b8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "444cbf757653042a2262f860af412bc52509114de27c75aa44b93750ce4cb30e"
     }
   }
